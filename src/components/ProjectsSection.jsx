@@ -6,9 +6,13 @@ import { SectionBadge, SparkleRays } from "./Decorations";
 import { gsap, useScrollReveal, useHoverTilt } from "@/lib/animations";
 
 export default function ProjectsSection({ projectsSection }) {
-  const [activeCategory, setActiveCategory] = useState("Semua");
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
   const sectionRef = useRef(null);
   const isFirstRender = useRef(true);
+  const activeCategory =
+    projectsSection.categories[activeCategoryIdx] ||
+    projectsSection.categories[0];
+
   useScrollReveal(sectionRef);
   useHoverTilt(sectionRef, "[data-reveal-card]", 6, [activeCategory]);
 
@@ -34,10 +38,10 @@ export default function ProjectsSection({ projectsSection }) {
       );
     }, sectionRef);
     return () => ctx.revert();
-  }, [activeCategory]);
+  }, [activeCategoryIdx]);
 
   const filteredProjects =
-    activeCategory === "Semua"
+    activeCategoryIdx === 0
       ? projectsSection.items
       : projectsSection.items.filter((item) =>
           item.filterCategories
@@ -68,13 +72,13 @@ export default function ProjectsSection({ projectsSection }) {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {projectsSection.categories.map((cat) => {
-              const isSelected = activeCategory === cat;
+            {projectsSection.categories.map((cat, idx) => {
+              const isSelected = activeCategoryIdx === idx;
               return (
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => setActiveCategoryIdx(idx)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     isSelected
                       ? "bg-[#9333EA] text-white shadow-lg shadow-[#9333EA]/30"
@@ -144,7 +148,7 @@ export default function ProjectsSection({ projectsSection }) {
                   rel="noreferrer"
                   className="text-xs sm:text-sm font-bold text-white hover:text-[#C084FC] transition-colors"
                 >
-                  Lihat Studi Kasus
+                  {projectsSection.viewCaseStudyText || "Lihat Studi Kasus"}
                 </a>
                 <a
                   href={project.liveUrl}

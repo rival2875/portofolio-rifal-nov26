@@ -122,7 +122,7 @@ export default function HeroSection({ hero }) {
           <div className="lg:col-span-3 flex flex-col justify-center lg:pb-24 order-2 lg:order-1 z-10">
             <div>
               <p className="text-xs sm:text-sm font-semibold text-gray-300 mb-3">
-                Ikuti Saya
+                {hero.followLabel || "Ikuti Saya"}
               </p>
               <div className="flex items-center gap-2.5">
                 {hero.socials.map((soc) => (

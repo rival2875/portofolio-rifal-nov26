@@ -49,7 +49,9 @@ export default function ContactFooter({ contact, brand }) {
                   <Mail className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="text-xs text-gray-400">Alamat Email</p>
+                  <p className="text-xs text-gray-400">
+                    {contact.labels?.emailLabel || "Alamat Email"}
+                  </p>
                   <p className="text-sm font-bold text-white group-hover:text-[#C084FC] transition-colors">
                     {contact.email}
                   </p>
@@ -66,7 +68,9 @@ export default function ContactFooter({ contact, brand }) {
                   <Phone className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="text-xs text-gray-400">Telepon / WhatsApp</p>
+                  <p className="text-xs text-gray-400">
+                    {contact.labels?.phoneLabel || "Telepon / WhatsApp"}
+                  </p>
                   <p className="text-sm font-bold text-white group-hover:text-[#C084FC] transition-colors">
                     {contact.phone}
                   </p>
@@ -97,7 +101,9 @@ export default function ContactFooter({ contact, brand }) {
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="text-xs text-gray-400">Lokasi</p>
+                  <p className="text-xs text-gray-400">
+                    {contact.labels?.locationLabel || "Lokasi"}
+                  </p>
                   <p className="text-sm font-bold text-white">
                     {contact.location}
                   </p>
@@ -115,23 +121,27 @@ export default function ContactFooter({ contact, brand }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-300 mb-1.5">
-                    Nama Kamu
+                    {contact.labels?.nameLabel || "Nama Kamu"}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Budi Santoso"
+                    placeholder={
+                      contact.labels?.namePlaceholder || "Budi Santoso"
+                    }
                     className="w-full bg-white/[0.05] border border-white/15 focus:border-[#A855F7] rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-colors"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-300 mb-1.5">
-                    Email Kamu
+                    {contact.labels?.userEmailLabel || "Email Kamu"}
                   </label>
                   <input
                     type="email"
                     required
-                    placeholder="budi@contoh.com"
+                    placeholder={
+                      contact.labels?.userEmailPlaceholder || "budi@contoh.com"
+                    }
                     className="w-full bg-white/[0.05] border border-white/15 focus:border-[#A855F7] rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-colors"
                   />
                 </div>
@@ -139,25 +149,34 @@ export default function ContactFooter({ contact, brand }) {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-300 mb-1.5">
-                  Layanan yang Dibutuhkan
+                  {contact.labels?.serviceLabel || "Layanan yang Dibutuhkan"}
                 </label>
                 <select className="w-full bg-[#1C1233] border border-white/15 focus:border-[#A855F7] rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
-                  <option>Pengembangan Web (React.js / Laravel)</option>
-                  <option>Desain UI/UX & Website (Figma)</option>
-                  <option>Desain Grafis & Media Sosial</option>
-                  <option>Animasi & Konten Kreatif</option>
-                  <option>Lainnya / Kolaborasi</option>
+                  {(
+                    contact.labels?.serviceOptions || [
+                      "Pengembangan Web (React.js / Laravel)",
+                      "Desain UI/UX & Website (Figma)",
+                      "Desain Grafis & Media Sosial",
+                      "Animasi & Konten Kreatif",
+                      "Lainnya / Kolaborasi",
+                    ]
+                  ).map((opt) => (
+                    <option key={opt}>{opt}</option>
+                  ))}
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-gray-300 mb-1.5">
-                  Detail Proyek
+                  {contact.labels?.detailsLabel || "Detail Proyek"}
                 </label>
                 <textarea
                   rows="4"
                   required
-                  placeholder="Ceritakan tujuan proyek, timeline, dan budget kamu..."
+                  placeholder={
+                    contact.labels?.detailsPlaceholder ||
+                    "Ceritakan tujuan proyek, timeline, dan budget kamu..."
+                  }
                   className="w-full bg-white/[0.05] border border-white/15 focus:border-[#A855F7] rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-colors resize-none"
                 />
               </div>
@@ -167,14 +186,14 @@ export default function ContactFooter({ contact, brand }) {
                   type="submit"
                   className="inline-flex items-center gap-2.5 bg-[#9333EA] hover:bg-white text-white hover:text-[#0B0714] hover:scale-105 active:scale-95 font-extrabold text-sm px-7 py-3.5 rounded-full transition-all cursor-pointer shadow-lg shadow-[#9333EA]/30"
                 >
-                  <span>Kirim Pesan</span>
+                  <span>{contact.labels?.submitButton || "Kirim Pesan"}</span>
                   <Send className="w-4 h-4" />
                 </button>
 
                 {submitted && (
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C084FC]">
                     <CheckCircle2 className="w-4 h-4" />
-                    Pesan terkirim!
+                    {contact.labels?.submittedText || "Pesan terkirim!"}
                   </span>
                 )}
               </div>
